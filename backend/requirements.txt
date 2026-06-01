@@ -1,0 +1,23 @@
+Flask==2.3.3
+Flask-SocketIO==5.3.4
+Flask-CORS==4.0.0
+python-socketio==5.9.0
+python-engineio==4.7.1
+
+# GPIO and Hardware
+RPi.GPIO==0.7.0
+# Alternative: gpiozero==2.0.1
+
+# Kinematics and Robotics
+ikpy==3.3.0
+numpy==1.24.3
+scipy==1.11.2
+
+# Optional but recommended
+PyBullet==3.1.11
+transforms3d==0.4.1
+PyYAML==6.0
+
+# Development
+python-dotenv==1.0.0
+Werkzeug==2.3.7
