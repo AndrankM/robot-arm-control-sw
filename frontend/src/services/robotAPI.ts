@@ -1,23 +1,20 @@
-"""
-Robot Arm Control API Service
-Handles WebSocket communication with backend
-"""
-
-import io from 'socket.io-client';
+import { io, Socket } from 'socket.io-client';
 
 class RobotAPI {
+  private socket: Socket;
+
   constructor(serverUrl = 'http://localhost:5000') {
     this.socket = io(serverUrl, {
       reconnection: true,
       reconnectionDelay: 1000,
       reconnectionDelayMax: 5000,
-      reconnectionAttempts: 5
+      reconnectionAttempts: 5,
     });
-    
+
     this.setupEventListeners();
   }
 
-  setupEventListeners() {
+  private setupEventListeners(): void {
     this.socket.on('connect', () => {
       console.log('Connected to robot control system');
     });
@@ -26,108 +23,92 @@ class RobotAPI {
       console.log('Disconnected from robot control system');
     });
 
-    this.socket.on('error', (data) => {
+    this.socket.on('error', (data: unknown) => {
       console.error('Robot error:', data);
     });
   }
 
   // ========== MANUAL CONTROL ==========
 
-  moveJoint(joint, value, speed = 1000) {
-    this.socket.emit('move_joint', {
-      joint: joint,
-      value: value,
-      speed: speed
-    });
+  moveJoint(joint: string, value: number, speed = 1000): void {
+    this.socket.emit('move_joint', { joint, value, speed });
   }
 
-  setJointAngle(joint, angle) {
-    this.socket.emit('set_joint_angle', {
-      joint: joint,
-      angle: angle
-    });
+  setJointAngle(joint: string, angle: number): void {
+    this.socket.emit('set_joint_angle', { joint, angle });
   }
 
   // ========== KINEMATICS ==========
 
-  setEndEffectorPosition(x, y, z) {
-    this.socket.emit('set_end_effector_position', {
-      x: x,
-      y: y,
-      z: z
-    });
+  setEndEffectorPosition(x: number, y: number, z: number): void {
+    this.socket.emit('set_end_effector_position', { x, y, z });
   }
 
   // ========== HOMING ==========
 
-  home() {
+  home(): void {
     this.socket.emit('home');
   }
 
   // ========== MOTION RECORDING & PLAYBACK ==========
 
-  recordWaypoint() {
+  recordWaypoint(): void {
     this.socket.emit('record_waypoint');
   }
 
-  saveProfile(name, waypoints) {
-    this.socket.emit('save_profile', {
-      name: name,
-      waypoints: waypoints
-    });
+  saveProfile(name: string, waypoints: unknown[]): void {
+    this.socket.emit('save_profile', { name, waypoints });
   }
 
-  playProfile(name) {
-    this.socket.emit('play_profile', {
-      name: name
-    });
+  playProfile(name: string): void {
+    this.socket.emit('play_profile', { name });
   }
 
-  stopPlayback() {
+  stopPlayback(): void {
     this.socket.emit('stop_playback');
   }
 
   // ========== EMERGENCY STOP ==========
 
-  emergencyStop() {
+  emergencyStop(): void {
     this.socket.emit('emergency_stop');
   }
 
-  resetEmergencyStop() {
+  resetEmergencyStop(): void {
     this.socket.emit('reset_emergency_stop');
   }
 
   // ========== STATE QUERIES ==========
 
-  getRobotState() {
+  getRobotState(): void {
     this.socket.emit('get_robot_state');
   }
 
-  getProfiles() {
+  getProfiles(): void {
     this.socket.emit('get_profiles');
   }
 
   // ========== EVENT LISTENING ==========
 
-  on(event, callback) {
+  on(event: string, callback: (...args: unknown[]) => void): void {
     this.socket.on(event, callback);
   }
 
-  once(event, callback) {
+  once(event: string, callback: (...args: unknown[]) => void): void {
     this.socket.once(event, callback);
   }
 
-  off(event, callback) {
+  off(event: string, callback: (...args: unknown[]) => void): void {
     this.socket.off(event, callback);
   }
 
   // ========== CONNECTION ==========
 
-  disconnect() {
+  disconnect(): void {
     this.socket.disconnect();
   }
 
-  connect() {
+  connect(): void {
     this.socket.connect();
   }
 }

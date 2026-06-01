@@ -93,7 +93,6 @@ const RobotVisualizer: React.FC<RobotVisualizerProps> = ({
     elbowJoint.add(elbowLink);
 
     // Wrist/End effector
-    const endEffector = new THREE.Sphere(0.05);
     const endEffectorGeometry = new THREE.SphereGeometry(0.05, 16, 16);
     const endEffectorMaterial = new THREE.MeshStandardMaterial({ color: 0xff0000 });
     const endEffectorMesh = new THREE.Mesh(endEffectorGeometry, endEffectorMaterial);
